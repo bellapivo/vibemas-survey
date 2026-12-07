@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>survey</title>
+  <meta name="description" content="A few quick questions, one at a time.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='24' rx='2' fill='%232f4bbf'/%3E%3Crect x='7' y='3' width='22' height='20' rx='2' fill='%23f2b134'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // If config.js has a typo, remember which line so we can point to it.
+    window.addEventListener("error", function (e) {
+      if (e.filename && e.filename.indexOf("config.js") !== -1) window.__configErrorLine = e.lineno;
+    });
+  </script>
+</head>
+<body>
+  <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+  <header class="top">
+    <span class="from"></span>
+    <span class="count" aria-live="polite"></span>
+  </header>
+  <main id="stack" class="stack"></main>
+  <button type="button" class="back" aria-label="Back to the last question" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
