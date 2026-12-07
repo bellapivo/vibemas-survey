@@ -17,7 +17,7 @@ const CONFIG = {
   // Leave it as "" to try the survey first. Nothing is saved until you add it.
   sheetUrl: "",
 
-  // The first screen.
+  // The first card.
   from: "bella pivo",
   title: "vibemas",
   // Source: Bella's welcome text to new subscribers on her texting line (Nov 2026),
@@ -25,17 +25,20 @@ const CONFIG = {
   intro: "I turn people's questions into content :) I'm definitely going to be listening to you.",
   startButton: "Start",
 
-  // The last screen, after someone sends their answers.
+  // The last card, after someone sends their answers.
   // Source: the thank-you message on the "ask me a question" form at bellapivo.com.
   thanks: "got it. i read every question, even when i can't answer every one.",
 
-  // Your questions, one per screen, in order.
+  // Your questions, one card each, in order.
   // Each question has:
   //   ask:       the question
   //   type:      "short", "long", "email", "choice" (pick one), "multi" (pick any) or "scale" (1 to 10)
   //   choices:   the options, for "choice" and "multi"
+  //   from, to:  the numbers for a "scale" (1 and 10 if you leave them out)
+  //   low, high: optional words under each end of a "scale", like "not really" and "absolutely"
   //   required:  true if they can't skip it
   //   hint:      optional small line under the question
+  //   placeholder: optional grey example text inside the answer box
   //   onlyIf:    optional. Only ask this when an earlier question got a certain answer.
   questions: [
 
@@ -52,20 +55,6 @@ const CONFIG = {
     {
       ask: "What other tools, projects, or silly things do you want me to show and go build next?",
       type: "long",
-    },
-
-    // Source: the "ask me a question" form on bellapivo.com ("pick a vibe", her four content pillars).
-    {
-      ask: "pick a vibe",
-      hint: "pick the closest one",
-      type: "choice",
-      choices: [
-        "inside venture (VC, deals, founders)",
-        "building in public (content, systems, creator life)",
-        "women in AI / tech",
-        "personal (life, hobbies, why i’m weird)",
-      ],
-      required: true,
     },
 
     // Source: the "ask me a question" form on bellapivo.com.
@@ -87,17 +76,25 @@ const CONFIG = {
       required: true,
     },
 
-    // Source: the "ask me a question" form on bellapivo.com. It only shows up there
-    // when someone picks "yes, and tag me", so it works the same way here.
+    // Source: the "send me your site" form on bellapivo.com. It asks these two only
+    // when someone picks "yes, and tag me", so they work the same way here.
     {
-      ask: "your @ + platform",
+      ask: "where should i tag you?",
+      type: "choice",
+      choices: ["instagram", "tiktok", "linkedin", "youtube", "substack", "x", "other"],
+      required: true,
+      onlyIf: { ask: "can i make this into content?", answer: "yes, and tag me" },
+    },
+    {
+      ask: "your @ there",
       type: "short",
-      hint: "@you on tiktok / linkedin",
+      placeholder: "@you",
       required: true,
       onlyIf: { ask: "can i make this into content?", answer: "yes, and tag me" },
     },
   ],
 
-  // One color per screen, used in turn. Pick any color at https://htmlcolorcodes.com
-  colors: ["#2f4bbf", "#f2b134", "#e86fa0", "#5b3cc4", "#7cc6e8", "#a6d65b"],
+  // Index card colors, used in turn. Pick any color at https://htmlcolorcodes.com
+  // Light colors read best, like real index cards.
+  colors: ["#fbf6ea", "#ffe27a", "#ffc4d3", "#bfe2f6", "#cdeec4", "#ffd0a3"],
 };
